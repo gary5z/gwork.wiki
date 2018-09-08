@@ -21,7 +21,7 @@ I/O size (minimum/optimal): 512 bytes / 512 bytes
 - 系统盘：/dev/vda
 - 数据盘：/dev/vdb
 
-## 2. 查看已挂载的磁盘
+## 2. 查看磁盘使用情况
 ```bash
 [root@iz2ze148jq0xn06jls2jw3z ~]# df -lh
 Filesystem      Size  Used Avail Use% Mounted on
@@ -32,6 +32,7 @@ tmpfs           7.8G  348K  7.8G   1% /run
 tmpfs           7.8G     0  7.8G   0% /sys/fs/cgroup
 tmpfs           1.6G     0  1.6G   0% /run/user/0
 ```
+可见，数据盘/dev/vdb没有挂载使用
 
 ## 3. 格式化磁盘
 ```bash
