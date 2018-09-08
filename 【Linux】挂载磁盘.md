@@ -112,3 +112,4 @@ tmpfs           1.9G     0  1.9G   0% /sys/fs/cgroup
 /dev/vdb         99G   61M   94G   1% /opt  
 tmpfs           380M     0  380M   0% /run/user/1000 
 ```
+可以看到，磁盘/dev/vdb已挂载到/opt目录
