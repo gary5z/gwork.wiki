@@ -86,8 +86,9 @@ Writing superblocks and filesystem accounting information: done
 ## 5. 配置开机自动挂载
 
 修改/etc/fstab文件，文件末尾添加
-```
-[root@iz2ze148jq0xn06jls2jw3z ~]# /dev/vdb   /opt ext4    defaults    0  0
+```bash
+[root@iz2ze148jq0xn06jls2jw3z ~]# /dev/vdb
+/opt ext4    defaults    0  0
 ```
 
 ## 6. 重启
