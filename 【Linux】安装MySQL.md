@@ -28,20 +28,19 @@ Saving to: ‘mysql-5.6.15-linux-glibc2.5-x86_64.tar.gz’
 [root@iz2ze148jq0xn06jls2jw3z opt]# mv mysql-5.6.15-linux-glibc2.5-x86_64 mysql-5.6.15
 ```
 
-## 创建用户组mysql
+## 创建mysql用户组和用户
+
+用于设置mysql安装目录文件所有者和所属组
 
 ```bash
 [root@iz2ze148jq0xn06jls2jw3z mysql-5.6.15]# groupadd mysql
+[root@iz2ze148jq0xn06jls2jw3z mysql-5.6.15]# useradd -r -g mysql mysql
 ```
-
-## 创建用户mysql
-
-```bash
-[root@iz2ze148jq0xn06jls2jw3z mysql-5.6.15]# useradd -g mysql mysql
-```
+*useradd -r参数表示mysql用户是系统用户，不可用于登录系统。
 
 ## 修改MySQL目录属主
 
+进入mysql文件夹，也就是mysql所在的目录，并更改所属的组和用户
 ```bash
 [root@iz2ze148jq0xn06jls2jw3z mysql-5.6.15]# chown -R mysql:mysql *
 ```
@@ -207,6 +206,7 @@ Complete!
 
 ## 安装数据库
 
+执行mysql_install_db脚本，对mysql中的data目录进行初始化并创建一些系统表格。注意mysql服务进程mysqld运行时会访问data目录，所以必须由启动mysqld进程的用户（就是我们之前设置的mysql用户）执行这个脚本，或者用root执行，但是加上参数--user=mysql。
 ```bash
 [root@iz2ze148jq0xn06jls2jw3z mysql-5.6.15]# ./scripts/mysql_install_db --user=mysql --basedir=/opt/mysql-5.6.15/ --datadir=/opt/mysql-5.6.15/data/
 Installing MySQL system tables...2018-09-08 11:16:12 0 [Warning] TIMESTAMP with implicit DEFAULT value is deprecated. Please use --explicit_defaults_for_timestamp server option (see documentation for more details).
@@ -303,6 +303,14 @@ WARNING: Default config file /etc/my.cnf exists on the system
 This file will be read by default by the MySQL server
 If you do not want to use this, either remove it, or use the
 --defaults-file argument to mysqld_safe when starting the server
+```
+
+## 修改MySQL文件夹权限
+
+*将mysql/目录下除了data/目录的所有文件，改回root用户所有，mysql用户只需作为mysql/data/目录下所有文件的所有者。
+```bash
+[root@localhost mysql]chown -R root .
+[root@localhost mysql]chown -R mysql data
 ```
 
 ## 授予my.cnf最大权限
