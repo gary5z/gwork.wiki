@@ -73,6 +73,7 @@ net_buffer_length = 8K
 read_buffer_size = 256K
 read_rnd_buffer_size = 512K
 myisam_sort_buffer_size = 8M
+lower_case_table_names = 1
 
 log-bin=mysql-bin
 binlog_format=mixed
@@ -97,6 +98,8 @@ write_buffer = 2M
 interactive-timeout
 END
 ```
+MySQL在Linux下，表名默认区分大小写
+lower_case_table_names设置为表名不区分大小写
 
 # 安装autoconf库
 
