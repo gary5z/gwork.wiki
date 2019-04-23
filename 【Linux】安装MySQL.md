@@ -56,7 +56,6 @@ Saving to: ‘mysql-5.6.15-linux-glibc2.5-x86_64.tar.gz’
 MySQL安装目录：/opt/mysql-5.6.15
 ```bash
 [root@iz2ze148jq0xn06jls2jw3z etc]# vim my.cnf
-
 [client]
 port            = 3306
 socket          = /tmp/mysql.sock
