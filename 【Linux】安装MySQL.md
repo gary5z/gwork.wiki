@@ -60,6 +60,7 @@ MySQL安装目录：/opt/mysql-5.6.15
 port            = 3306
 socket          = /tmp/mysql.sock
 [mysqld]
+# 指定MySQL的安装目录&数据文件目录
 basedir=/opt/mysql-5.6.15
 datadir=/opt/mysql-5.6.15/data
 port            = 3306
@@ -73,6 +74,8 @@ net_buffer_length = 8K
 read_buffer_size = 256K
 read_rnd_buffer_size = 512K
 myisam_sort_buffer_size = 8M
+
+# MySQL在Linux环境下，表名默认区分大小写，这里设置为不区分大小写
 lower_case_table_names = 1
 
 log-bin=mysql-bin
