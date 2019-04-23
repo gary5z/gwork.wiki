@@ -342,9 +342,7 @@ datadir=/opt/mysql-5.6.15/data
 [root@iz2ze148jq0xn06jls2jw3z mysql-5.6.15]# cp ./support-files/mysql.server /etc/rc.d/init.d/mysqld
 ```
 
-说明：关于mysql.server是mysql启动服务的守护进程脚本。
-
-# vim mysql.server
+说明：mysql.server其实是mysql启停服务的守护进程脚本。通过vi命令可以查看相关注释说明 # vim mysql.server
 ```bash
 #!/bin/sh
 # Copyright Abandoned 1996 TCX DataKonsult AB & Monty Program KB & Detron HB
