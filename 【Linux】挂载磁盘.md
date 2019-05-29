@@ -241,7 +241,7 @@ Writing superblocks and filesystem accounting information: done
 [root@iz2ze148jq0xn06jls2jw3z ~]# mount /dev/vdb1  /alidata
 ```
 
-## 5. 配置开机自动挂载
+## 5. 设置开机自动挂载
 
 修改/etc/fstab文件，文件末尾添加
 ```bash
@@ -256,6 +256,13 @@ Writing superblocks and filesystem accounting information: done
 UUID=eb448abb-3012-4d8d-bcde-94434d586a31 /                       ext4    defaults        1 1
 /dev/vdb1       /alidata      ext4   defaults   1 1
 ```
+这里也可以使用uuid，查看UUID的命令：
+```bash
+[root@iz2ze48xsabxwd411tdl4xz mysql]# blkid
+/dev/vda1: UUID="eb448abb-3012-4d8d-bcde-94434d586a31" TYPE="ext4" 
+/dev/vdb1: UUID="2cc70553-a661-4e4e-84ca-9133c63aa112" TYPE="ext4"
+```
+
 
 ## 6. 重启
 Init 6和reboot都是重新启动机器
