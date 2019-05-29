@@ -256,7 +256,7 @@ Writing superblocks and filesystem accounting information: done
 UUID=eb448abb-3012-4d8d-bcde-94434d586a31 /                       ext4    defaults        1 1
 /dev/vdb1       /alidata      ext4   defaults   1 1
 ```
-这里也可以使用uuid，查看UUID的命令：
+第一列也可以使用uuid，查看UUID的命令：
 ```bash
 [root@iz2ze48xsabxwd411tdl4xz mysql]# blkid
 /dev/vda1: UUID="eb448abb-3012-4d8d-bcde-94434d586a31" TYPE="ext4" 
