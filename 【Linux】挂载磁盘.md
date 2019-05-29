@@ -181,7 +181,7 @@ Disk identifier: 0x646ee17b
    Device Boot      Start         End      Blocks   Id  System
 /dev/vdb1            2048  1048575999   524286976   83  Linux
 ```
-## 4. 设置文件系统类型
+## 4. 格式化分驱，建立文件系统ext4
 mke2fs /dev/sdb1   #默认是ext2，此命令是创建文件系统
 mke2fs -j /dev/sdb1 #-j 是ext3
 mke2fs  -t ext4 /dev/sdb1 #ext4创建文件系统
