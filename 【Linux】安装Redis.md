@@ -715,19 +715,15 @@ CLIEXEC=/usr/local/bin/redis-cli
 
 PIDFILE=/var/run/redis_${REDISPORT}.pid
 CONF="/etc/redis/${REDISPORT}.conf"
-.
-.
-.
 ```
 
-> 配置文件
+接下来，我们开始配置/etc/redis/6379.conf
+
 > 拷贝redis.conf文件至/etc/redis目录，并重命名为6379.conf
 ```bash
 [root@wusc001 redis]# mkdir /etc/redis
 [root@wusc001 redis]# cp redis.conf /etc/redis/6379.conf
 ```
-
-接下来，我们开始修改配置/etc/redis/6379.conf
 
 > 设置为在后台运行
 ```bash
@@ -764,13 +760,14 @@ logfile "/alidata/redis/logs/redis.log"
 dir /alidata/redis/data
 ```
 
-> 创建数据文件&日志文件目录
+创建不存在的文件目录
+> 创建数据文件&日志文件目录（注：如果pid文件目录/var/run不存在，则也要创建）
 ```bash
 [root@wusc001 redis]# mkdir data
 [root@wusc001 redis]# mkdir logs
 ```
 
-> 至此为止，我们已经可以通过service redis start/stop来启动和关闭redis服务了。
+至此为止，我们已经可以通过service redis start/stop来启动和关闭redis服务了。
 ```bash
 [root@wusc001 redis]# service redis start
 Starting Redis server...
@@ -780,13 +777,13 @@ Redis stopped
 [root@wusc001 redis]# 
 ```
 
-> 最后只需要通过chkconfig redis on命令来设置开机启动即可。
+最后只需要通过chkconfig redis on命令来设置开机启动即可。
 ```bash
 [root@wusc001 redis]# chkconfig redis on
 [root@wusc001 redis]# 
 ```
 
-> 如果提示redis 服务不支持 chkconfig的话，只需要在/etc/init.d/redis这个启动脚本的第二行后面加上下面的内容即可。
+如果提示redis 服务不支持 chkconfig的话，只需要在/etc/init.d/redis这个启动脚本的第二行后面加上下面的内容即可。
 ```bash
 # chkconfig:2345 90 10
 #
