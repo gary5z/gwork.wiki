@@ -22,7 +22,7 @@ Saving to: ‘redis-5.0.6.tar.gz’
 ```
 
 ## 2. 安装
-安装目录：/alidata/redis
+我的安装目录：/alidata/redis
 > 解压
 ```bash
 [root@wusc001 install]# tar zxvf redis-5.0.6.tar.gz -C ../redis
