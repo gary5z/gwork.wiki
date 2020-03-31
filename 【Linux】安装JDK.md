@@ -12,8 +12,8 @@
 
 ```bash
 [root@iz2ze148jq0xn06jls2jw3z opt]# vim /etc/profile
-export JAVA_HOME=/opt/jdk1.8.0_171
-export JRE_HOME=/opt/jdk1.8.0_171/jre
+export JAVA_HOME=/usr/java/jdk/jdk1.8.0_171
+export JRE_HOME=$JAVA_HOME/jre
 export CLASSPATH=.:$JAVA_HOME/lib:$JRE_HOME/lib:$CLASSPATH
 export PATH=$JAVA_HOME/bin:$JRE_HOME/bin:$JAVA_HOME:$PATH
 ```
