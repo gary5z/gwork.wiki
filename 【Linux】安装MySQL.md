@@ -466,13 +466,77 @@ owners.
 Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 ```
 
-## 设置root账户密码
+## 查询root账户信息
 
 ```bash
+mysql> use mysql;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+mysql> select user,host,password from user;
++------+-----------+-------------------------------------------+
+| user | host      | password                                  |
++------+-----------+-------------------------------------------+
+| root | localhost |                                           |
+| root | ecs-e8e5  |                                           |
+| root | 127.0.0.1 |                                           |
+| root | %         |                                           |
+|      | localhost |                                           |
+|      | ecs-e8e5  |                                           |
++------+-----------+-------------------------------------------+
+6 rows in set (0.00 sec)
+```
+
+## 设置root账户密码
+
+
+```bash
+# 修改密码为：123456
 mysql>use mysql;
-mysql>update user set password=password('密码') where user='root' and host='localhost';
+mysql>update user set password='123456' where user='root' and host='localhost';
 mysql>flush privileges;
 
-设置远程主机登录，注意下面的your username 和 your password改成你需要设置的用户和密码
-mysql>GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' IDENTIFIED BY '密码' WITH GRANT OPTION;
+# 查询root用户信息
+mysql> select user,host,password from user;
++------+-----------+-------------------------------------------+
+| user | host      | password                                  |
++------+-----------+-------------------------------------------+
+| root | localhost | *A69C7955D93A3D7B33CF0816A81B7397B48B667E |
+| root | ecs-e8e5  |                                           |
+| root | 127.0.0.1 |                                           |
+| root | %         |                                           |
+|      | localhost |                                           |
+|      | ecs-e8e5  |                                           |
++------+-----------+-------------------------------------------+
+6 rows in set (0.00 sec)
+
+
+# 设置远程主机登录，注意下面的your username 和 your password改成你需要设置的用户和密码
+mysql>GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' IDENTIFIED BY '123456' WITH GRANT OPTION;
+
+# update方式修改远程访问
+mysql> update user set host='%', password='*A69C7955D93A3D7B33CF0816A81B7397B48B667E' where user='root' and host='::1';
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select user,host,password from user;
++------+-----------+-------------------------------------------+
+| user | host      | password                                  |
++------+-----------+-------------------------------------------+
+| root | localhost | *A69C7955D93A3D7B33CF0816A81B7397B48B667E |
+| root | ecs-e8e5  |                                           |
+| root | 127.0.0.1 |                                           |
+| root | %         | *A69C7955D93A3D7B33CF0816A81B7397B48B667E |
+|      | localhost |                                           |
+|      | ecs-e8e5  |                                           |
++------+-----------+-------------------------------------------+
+6 rows in set (0.00 sec)
+
+mysql> grant all privileges on *.* to root@'%' identified by "123456";
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> flush privileges;
+Query OK, 0 rows affected (0.00 sec)
+
 ```
